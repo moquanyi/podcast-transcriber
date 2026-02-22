@@ -4,7 +4,6 @@ import os
 from pathlib import Path
 
 from openai import OpenAI
-from pydub import AudioSegment
 
 SUPPORTED_FORMATS = {"mp3", "wav", "m4a"}
 # Whisper API max file size is 25MB
@@ -36,6 +35,8 @@ def split_audio(file_path: Path, chunk_duration_ms: int = 10 * 60 * 1000) -> lis
     """
     if file_path.stat().st_size <= MAX_FILE_SIZE:
         return [file_path]
+
+    from pydub import AudioSegment
 
     audio = AudioSegment.from_file(str(file_path))
     chunks = []
